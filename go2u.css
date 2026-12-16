@@ -1,0 +1,90 @@
+/* GO2U layer styles. The Withu screens keep their own style.css untouched. */
+/* The system fonts on this machine have no proper Arabic, so the whole page
+   renders with Noto Sans Arabic. Layout and colours are untouched. */
+body { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Verdana, Arial, sans-serif; }
+.entity-switch { min-width: 90px; font-weight: bold; }
+#whoami { font-size: 13px; font-weight: bold; color: #14507a; }
+
+.gonav {
+  display: flex; flex-wrap: wrap; gap: 2px; align-items: center;
+  background: #fff; border-bottom: 1px solid #ddd; padding: 5px 12px;
+}
+.gonav-label {
+  font-weight: bold; color: #2f7fb8; margin-left: 6px; font-size: 11px;
+  border-left: 2px solid #2f7fb8; padding-left: 6px;
+}
+.gonav button {
+  border: 1px solid #ccc; background: #f4f4f4; cursor: pointer;
+  padding: 4px 10px; border-radius: 3px; font: inherit;
+}
+.gonav button:hover { background: #eaeaea; }
+.gonav button.active { background: #2f7fb8; border-color: #2f7fb8; color: #fff; }
+
+.go-screen { direction: rtl; text-align: right; font-size: 12px; }
+.go-screen .go-h { margin: 0 0 8px; font-size: 14px; color: #2f7fb8; }
+.go-screen table.results th, .go-screen table.results td { text-align: right; }
+.go-screen table.results td.num { font-variant-numeric: tabular-nums; }
+.go-screen input, .go-screen select { height: 24px; }
+.go-screen .go-note {
+  background: #eef6fc; border: 1px solid #cfe3f3; color: #14507a;
+  padding: 6px 10px; border-radius: 3px; margin-bottom: 10px;
+}
+.go-screen .go-warn {
+  background: #fdf0ef; border: 1px solid #f3c9c4; color: #9b2c20;
+  padding: 6px 10px; border-radius: 3px; margin-bottom: 10px;
+}
+.go-card {
+  border: 1px solid #ddd; border-radius: 4px; padding: 10px 12px;
+  margin-bottom: 10px; background: #fbfbfb;
+}
+.go-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.go-card-head > * { flex: 0 0 auto; }
+.go-card-head .go-ref { font-weight: bold; font-size: 13px; color: #14507a; }
+.go-chip {
+  flex: 0 0 auto; white-space: nowrap;
+  display: inline-block; border: 1px solid #ccc; background: #f2f2f2;
+  border-radius: 10px; padding: 1px 9px; font-size: 11px;
+}
+.go-chip.go-ok { background: #e6f4ea; border-color: #a8d5b5; color: #1b5e20; }
+.go-chip.go-warn { background: #fdf3e0; border-color: #f0d3a0; color: #8a5a00; }
+.go-chip.go-info { background: #e8f1fa; border-color: #b9d3ea; color: #14507a; }
+.go-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.go-kpi {
+  border: 1px solid #ddd; border-radius: 4px; padding: 8px 12px; min-width: 130px;
+  background: #fff;
+}
+.go-kpi b { display: block; font-size: 20px; color: #14507a; }
+.go-kpi span { color: #666; }
+.go-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.go-flash {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #1b5e20; color: #fff; padding: 8px 18px; border-radius: 4px;
+  z-index: 300; box-shadow: 0 2px 10px rgba(0,0,0,.25); font-size: 13px;
+  direction: rtl;
+}
+.go-flash.err { background: #a4262c; }
+
+.go-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+}
+.go-modal-box {
+  background: #fff; border-radius: 6px; width: 92%; max-width: 900px;
+  max-height: 88vh; overflow: auto; padding: 14px; direction: rtl; text-align: right;
+  font-size: 12px;
+}
+.go-modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px;
+}
+.go-step { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #eee; }
+.go-step .n {
+  width: 26px; height: 22px; line-height: 22px; text-align: center; border-radius: 3px;
+  background: #eee; color: #666; flex: 0 0 26px; font-weight: bold;
+}
+.go-step.done .n { background: #1b5e20; color: #fff; }
+.go-step.done .t { color: #1b5e20; }
+.go-step.todo { opacity: .45; }
+.go-step .t { flex: 1; }
+.go-step .who { color: #666; font-size: 11px; }
+.go-row-inputs input { width: 100%; }

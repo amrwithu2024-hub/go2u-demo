@@ -1,0 +1,145 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f2f2f2; color: #222;
+  font: 11px Tahoma, Verdana, Arial, sans-serif;
+}
+input, select, button { font: inherit; }
+input, select {
+  padding: 2px 5px; border: 1px solid #ccc; border-radius: 3px; background: #fff;
+  height: 24px; color: #333;
+}
+input::placeholder { color: #999; font-style: italic; }
+.btn {
+  padding: 3px 12px; border: 1px solid #adadad; border-radius: 2px; cursor: pointer;
+  background: linear-gradient(#ffffff, #e0e0e0); color: #333; min-height: 24px;
+}
+.btn:hover { filter: brightness(0.97); }
+.btn.blue { background: #337ab7; border-color: #2e6da4; color: #fff; }
+.btn.lightblue { background: #5bc0de; border-color: #46b8da; color: #fff; }
+.btn.green { background: #5cb85c; border-color: #4cae4c; color: #fff; }
+.row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.row.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 140px; }
+.spacer { flex: 1; }
+.w60 { width: 60px; } .w80 { width: 80px; } .w120 { width: 120px; }
+.w150 { width: 150px; } .w160 { width: 160px; }
+.red { color: #c00; }
+.error { color: #c00; margin-top: 8px; min-height: 14px; }
+.message { color: #176b2d; margin: 6px 0; min-height: 14px; }
+.info {
+  display: inline-flex; width: 14px; height: 14px; border-radius: 50%;
+  background: #4a90c2; color: #fff; align-items: center; justify-content: center;
+  font-size: 10px; font-style: italic;
+}
+
+/* login */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.login-box {
+  background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 28px;
+  width: 320px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+.login-logo { font-size: 34px; font-weight: bold; color: #2f7fb8; text-align: center; }
+.login-sub { text-align: center; color: #666; margin-top: -8px; }
+.login-box label { display: flex; flex-direction: column; gap: 4px; }
+
+/* top bar + tabs */
+.topbar {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  background: #fff; border-bottom: 2px solid #2f7fb8; padding: 6px 12px;
+  position: sticky; top: 0; z-index: 10;
+}
+.brand { font-size: 20px; font-weight: bold; color: #2f7fb8; }
+.brand span { font-size: 12px; color: #666; font-weight: normal; }
+.tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+.tabs button {
+  border: 1px solid #ccc; border-bottom: none; background: #eee; cursor: pointer;
+  padding: 6px 14px; border-radius: 4px 4px 0 0;
+}
+.tabs button.active { background: #2f7fb8; color: #fff; border-color: #2f7fb8; }
+.userbox { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+
+.screen { padding: 12px; }
+.panel { background: #fff; border: 1px solid #ddd; padding: 12px; }
+.panel.narrow { max-width: 760px; }
+.toolbar { background: #f7f7f7; border: 1px solid #e2e2e2; padding: 5px; }
+h4.section {
+  display: inline-block; background: #eeeeee; border: 1px solid #e0e0e0;
+  padding: 3px 18px 3px 8px; margin: 10px 0 5px; font-size: 11px; font-weight: bold;
+}
+h4.section:first-child { margin-top: 0; }
+
+/* portal */
+.portal-grid { display: grid; grid-template-columns: 300px 1fr; gap: 0; align-items: start; }
+.info-panel {
+  background: #fff; border: 1px solid #999; padding: 12px; margin-right: 8px;
+  line-height: 1.5;
+}
+.info-panel h3 { text-align: center; margin-top: 0; font-size: 13px; }
+@media (max-width: 800px) { .portal-grid { grid-template-columns: 1fr; } }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin-top: 10px; }
+table.results { border-collapse: collapse; width: 100%; background: #fff; }
+table.results th, table.results td {
+  border: 1px solid #ddd; padding: 4px 7px; text-align: left; white-space: nowrap;
+}
+table.results th { background: #f0f0f0; }
+table.results tr.selected td { background: #d9ecf7; }
+table.results tbody tr { cursor: pointer; }
+.norecords { color: #333; }
+
+/* HAWB */
+.hawb-grid { display: grid; grid-template-columns: 1fr 1fr 230px; gap: 18px; margin-top: 8px; }
+.hawb-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+@media (max-width: 1000px) {
+  .hawb-grid, .hawb-bottom { grid-template-columns: 1fr; }
+}
+.form-grid { display: grid; grid-template-columns: 110px 1fr; gap: 5px 8px; align-items: center; }
+.form-grid input, .form-grid select { width: 100%; }
+.form-grid .row input, .form-grid .row select { width: auto; flex: 1; }
+.side-panel { border-left: 1px solid #eee; padding-left: 14px; display: flex;
+  flex-direction: column; gap: 8px; }
+.big-zero { font-size: 22px; font-weight: bold; }
+
+/* dispatch */
+.dispatch-grid {
+  display: grid; grid-template-columns: 110px 1fr 90px 1fr 1fr;
+  gap: 6px 10px; align-items: center;
+}
+@media (max-width: 1000px) { .dispatch-grid { grid-template-columns: 110px 1fr; } }
+.counters {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
+  padding: 6px 2px; margin: 8px 0;
+}
+.c-draft { color: #222; font-weight: bold; } .c-unassigned { color: #1a73c0; font-weight: bold; }
+.c-assigned { color: #222; font-weight: bold; } .c-relayed { color: #222; font-weight: bold; }
+.c-completed { color: #2e7d32; font-weight: bold; } .c-cancelled { color: #c62828; }
+.c-pending { color: #222; font-weight: bold; } .c-planned { color: #222; font-weight: bold; }
+.c-total { color: #c62828; font-weight: bold; }
+
+@media print {
+  .topbar, .toolbar, .tabs { display: none !important; }
+  body { background: #fff; }
+}
+
+/* older screens (portal, HAWB, dispatch): square-ish, thin gray borders */
+#screen-portal input, #screen-portal select, #screen-portal .btn,
+#screen-hawb input, #screen-hawb select, #screen-hawb .btn,
+#screen-dispatch input, #screen-dispatch select, #screen-dispatch .btn {
+  border-radius: 0; border-color: #a6a6a6; height: 22px;
+}
+#screen-hawb .btn, #screen-dispatch .btn, #screen-portal .btn {
+  background: linear-gradient(#fcfcfc, #dedede);
+}
+#screen-portal .panel, #screen-hawb .panel, #screen-dispatch .panel {
+  border: none; background: #fdfdfd;
+}
+#screen-courier .panel, #screen-search .panel {
+  border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+body { background: #f5f5f5; }
+
+/* FIX: hidden must win over display:flex (login screen stayed visible) */
+[hidden] { display: none !important; }

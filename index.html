@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withu - Shipment System</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/go2u.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="loginView" class="login-wrap" hidden>
+  <form id="loginForm" class="login-box">
+    <div class="login-logo">Withu</div>
+    <div class="login-sub">Shipment System</div>
+    <label>Username <input id="loginUsername" autocomplete="username" required></label>
+    <label>Password <input id="loginPassword" type="password" autocomplete="current-password" required></label>
+    <button class="btn blue" type="submit">Login</button>
+    <div id="loginError" class="error"></div>
+  </form>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="appView" hidden>
+  <header class="topbar">
+    <div class="brand">Withu <span>Shipment System</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-screen="portal" class="active">Portal Search</button>
+      <button data-screen="courier">Courier / Trips</button>
+      <button data-screen="search">Shipment Search</button>
+      <button data-screen="hawb">HAWB Entry</button>
+      <button data-screen="dispatch">Pickup Dispatch</button>
+      <button data-screen="users" id="usersTab" hidden>Users</button>
+    </nav>
+    <div class="userbox">
+      <select id="entitySwitch" class="entity-switch" hidden title="الكيان"></select>
+      <span id="whoami"></span>
+      <button class="btn" id="changePasswordBtn">Change Password</button>
+      <button class="btn" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <nav class="gonav" id="goNav" hidden>
+    <span class="gonav-label">GO2U Flow</span>
+    <button data-screen="go-home">لوحة الحالة</button>
+    <button data-screen="go-pickup-new">أوردر استلام جديد</button>
+    <button data-screen="go-pickups">الأوردرات والريفيرنس</button>
+    <button data-screen="go-courier">أبلكيشن المندوب</button>
+    <button data-screen="go-dispatch">الديسباتشر</button>
+    <button data-screen="go-sorting">السورتنج</button>
+    <button data-screen="go-consol">الكونسول واللودينج</button>
+    <button data-screen="go-receive">الاستلام</button>
+    <button data-screen="go-runsheet">الران شيت</button>
+    <button data-screen="go-debrief">الدبريفينج</button>
+    <button data-screen="go-cashier">الكاشير</button>
+    <button data-screen="go-bank">الإيداع البنكي</button>
+    <button data-screen="go-settle">تسوية COD</button>
+  </nav>
+  <div id="goFlash" class="go-flash" hidden></div>
+
+  <!-- ============ 1) PORTAL SEARCH ============ -->
+  <section class="screen" id="screen-portal">
+    <div class="portal-grid">
+      <aside class="info-panel">
+        <h3>What is Withu?</h3>
+        <p>Withu is the internal portal used by employees and partners across
+           the Withu network.</p>
+        <p>All product operations (Express, Freight, Logistics and shipping
+           services) and support functions should have access to use this portal.</p>
+        <p>This portal contains the business applications used every day,
+           including Express and Freight Shipment Tracking, pickup dispatch,
+           courier trips and reporting.</p>
+        <p>We wish you happy and smooth surfing :)</p>
+      </aside>
+      <div class="panel">
+        <div class="row wrap">
+          <select id="pRefType"><option>Reference</option><option>HAWB</option></select>
+          <select><option>Begins with</option><option>Contains</option><option>Equals</option></select>
+          <input id="pHawb" class="grow" placeholder="Reference / HAWB">
+          <span class="spacer"></span>
+          <select id="pStatus"><option>(All Statuses)</option></select>
+          <label>Order by</label>
+          <select><option>Pickup Date</option><option>HAWB</option></select>
+          <button class="btn" id="pSearch">Search</button>
+          <button class="btn" id="pExport">Export to Excel</button>
+          <button class="btn" data-goto="hawb">New</button>
+        </div>
+        <div class="row wrap">
+          <label class="w150">Customer Shipping Name</label>
+          <select><option>Begins with</option><option>Contains</option></select>
+          <input id="pName" class="grow">
+        </div>
+        <div class="row wrap">
+          <label class="w150">Customer Shipping Name</label>
+          <select><option>Begins with</option><option>Contains</option></select>
+          <input class="grow">
+        </div>
+        <div class="row wrap">
+          <label>Product Group</label>
+          <select><option>EXPDOM</option><option>EXPINT</option><option>FREIGHT</option></select>
+          <label>Type</label>
+          <select><option>&lt;ALL&gt;</option><option>OND</option><option>Documents</option></select>
+          <select><option>&lt;ALL&gt;</option></select>
+        </div>
+        <div class="row wrap">
+          <label>Status</label>
+          <select id="pStatus2"><option>&lt;ALL&gt;</option></select>
+          <select><option>=</option></select>
+          <label>Condition</label><input class="w120">
+          <label>Inbound Express</label>
+          <select><option>- Select -</option><option>Yes</option><option>No</option></select>
+        </div>
+        <div class="row wrap">
+          <label>Pickup Date</label>
+          <select><option>Between</option></select>
+          <input type="date" id="pFrom">
+          <label>And</label>
+          <input type="date" id="pTo">
+        </div>
+        <div class="table-wrap"><table class="results" id="pTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2) COURIER / TRIPS ============ -->
+  <section class="screen" id="screen-courier" hidden>
+    <div class="panel">
+      <div class="row wrap">
+        <select><option>Courier Name</option><option>Courier Code</option></select>
+        <select><option>equals</option><option>contains</option></select>
+        <input id="cCourier" placeholder="Enter courier name">
+        <select><option>CAI</option><option>ALX</option><option>GIZ</option></select>
+        <select><option>- Branch -</option><option>Main</option></select>
+        <select><option>Courier Groups</option><option>All Groups</option></select>
+        <select id="cStatus"><option>Draft / In progress by operations</option></select>
+        <button class="btn blue" id="cSearch">🔍 Search</button>
+        <button class="btn lightblue" id="cExport">Export to Excel ▦</button>
+        <button class="btn green" data-goto="hawb">New ⊕</button>
+      </div>
+      <div class="row wrap">
+        <select><option>- Select Report -</option><option>Courier Trips Report</option>
+                <option>Daily Pickup Report</option></select>
+        <button class="btn lightblue" onclick="window.print()">Print 🖨</button>
+      </div>
+      <div class="row wrap">
+        <select><option>Created Date</option><option>Pickup Date</option></select>
+        <label>between</label>
+        <input type="date" id="cFrom"> 📅
+        <label>and</label>
+        <input type="date" id="cTo"> 📅
+        <select><option>All Trips</option><option>Pickup Trips</option><option>Delivery Trips</option></select>
+      </div>
+      <p id="cNoRecords" class="norecords">There are no records that match your search criteria.</p>
+      <div class="table-wrap"><table class="results" id="cTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 3) DETAILED SHIPMENT SEARCH ============ -->
+  <section class="screen" id="screen-search" hidden>
+    <div class="panel">
+      <h4 class="section">Reference</h4>
+      <div class="row wrap">
+        <select><option>Shipment Number</option><option>HAWB</option><option>Reference</option></select>
+        <input id="sHawb" placeholder="Enter search value">
+        <button class="btn">▦ Multiple</button>
+      </div>
+      <h4 class="section">Pickup Date</h4>
+      <div class="row wrap"><b>Between</b>
+        <input type="date" id="sFrom"><label>and</label><input type="date" id="sTo"></div>
+      <h4 class="section">Product</h4>
+      <div class="row wrap">
+        <select><option>- Product Group -</option><option>EXPDOM</option><option>EXPINT</option></select>
+        <select><option>- Type -</option><option>OND</option><option>Documents</option></select>
+        <select><option>- Service -</option></select>
+        <select><option>- Payment -</option><option>P</option><option>COD</option></select>
+      </div>
+      <h4 class="section">Shipper</h4>
+      <div class="row wrap">
+        <input placeholder="Entity"><input placeholder="Location"><input placeholder="Country">
+      </div>
+      <div class="row wrap"><label><input type="checkbox"> Include sub entities</label>
+        <span class="info" title="Include shipments of sub entities">i</span></div>
+      <div class="row wrap">
+        <select><option>Name</option><option>Account</option></select>
+        <input id="sShipper" class="grow">
+      </div>
+      <h4 class="section">Consignee</h4>
+      <div class="row wrap">
+        <input placeholder="Entity"><input placeholder="Location"><input placeholder="Country">
+      </div>
+      <div class="row wrap"><label><input type="checkbox"> Include sub entities</label>
+        <span class="info" title="Include shipments of sub entities">i</span></div>
+      <div class="row wrap">
+        <select><option>Name</option><option>Account</option></select>
+        <input id="sConsignee" class="grow">
+      </div>
+      <h4 class="section">Third Party</h4>
+      <div class="row wrap"><input placeholder="Entity"></div>
+      <div class="row wrap"><label><input type="checkbox"> Include sub entities</label>
+        <span class="info" title="Include shipments of sub entities">i</span></div>
+      <div class="row wrap">
+        <select><option>Name</option><option>Account</option></select><input class="grow">
+      </div>
+      <h4 class="section">Status</h4>
+      <div class="row wrap">
+        <select id="sStatus"><option>- Shipment Status -</option></select>
+        <select><option>Equals</option></select>
+        <input placeholder="Tracking code"><input placeholder="Tracking condition">
+        <input placeholder="Update entity">
+        <select><option>- Record Status -</option><option>Active</option></select>
+        <input placeholder="Owner entity">
+      </div>
+      <div class="row wrap toolbar">
+        <button class="btn" id="sSearch">▦ Search 50</button>
+        <button class="btn" id="sExport">▦ Export to Excel</button>
+        <button class="btn" id="sAdvExport">▦ Advanced Export</button>
+        <button class="btn" id="sDownload">⬇ Download</button>
+        <button class="btn" onclick="window.print()">🖨 Print</button>
+        <select><option>- Include Items -</option><option>Yes</option><option>No</option></select>
+      </div>
+      <div class="table-wrap"><table class="results" id="sTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 4) HAWB ENTRY ============ -->
+  <section class="screen" id="screen-hawb" hidden>
+    <form id="hawbForm" class="panel" autocomplete="off">
+      <div class="row wrap toolbar">
+        <button class="btn" type="button" id="hNew">New</button>
+        <button class="btn" type="submit">Submit</button>
+        <button class="btn" type="button" id="hSubmitPrint">Submit And Print</button>
+        <button class="btn" type="button">Items</button>
+        <button class="btn" type="button" id="hClrSticky">Clr Sticky</button>
+        <button class="btn" type="button" id="hEdit">Edit</button>
+        <button class="btn" type="button">Edit All</button>
+        <button class="btn" type="button" data-goto="portal">Close</button>
+        <span class="red">Press (F9) for sticky fields</span>
+        <span class="spacer"></span>
+        <select><option></option><option>HAWB</option><option>Label</option></select>
+        <button class="btn" type="button" onclick="window.print()">Print</button>
+      </div>
+      <div class="row wrap">
+        <label>Origin</label><input data-f="origin" value="CAI" class="w60">
+        <label>Loc.</label><input data-f="originLoc" class="w80">
+        <label><b>HAWB</b></label><input data-f="hawb" id="hHawb" class="w160">
+        <label>Auto <input type="checkbox" data-f="autoHawb"></label>
+        <label>Dest.</label><input data-f="dest" class="w80">
+        <label>Loc.</label><input data-f="destLoc" class="w80">
+        <span class="spacer"></span>
+        <label>Pcs</label><input data-f="pcs" class="w60">
+        <label>Wgt</label><input data-f="wgt" class="w80">
+        <select data-f="wgtUnit"><option>Kg</option><option>Lb</option></select>
+      </div>
+
+      <div class="hawb-grid">
+        <div>
+          <h4>Shipper</h4>
+          <div class="form-grid" id="shipperFields"></div>
+        </div>
+        <div>
+          <h4>Consignee</h4>
+          <div class="form-grid" id="consigneeFields"></div>
+        </div>
+        <div class="side-panel">
+          <div class="big-zero" id="hSelectedCount">0</div>
+          <select><option>0 selected</option></select>
+          <div class="row">
+            <button class="btn" type="submit">Save</button>
+            <button class="btn" type="button" id="hDelete">Delete</button>
+            <b>HAWB</b>
+          </div>
+          <label>Status
+            <select data-f="status" id="hStatus"></select>
+          </label>
+          <div id="hMessage" class="message"></div>
+        </div>
+      </div>
+
+      <div class="hawb-bottom">
+        <div class="form-grid">
+          <label>Services</label>
+          <select data-f="services"><option>0 selected</option><option>Express</option><option>Freight</option></select>
+          <label>Payment</label>
+          <span class="row"><select data-f="payment"><option>P</option><option>C</option><option>T</option></select>
+            <select data-f="paymentType"><option>N/A</option><option>Cash</option><option>Account</option></select>
+            <button class="btn" type="button">...</button></span>
+          <label>SRN No.</label>
+          <span class="row"><input data-f="srnNo"><button class="btn" type="button">...</button></span>
+          <label>Goods value</label>
+          <span class="row"><input data-f="goodsValue" value="0"><input data-f="goodsCurrency" value="USD" class="w60"></span>
+          <label></label>
+          <label><input type="checkbox" data-f="shield"> "SHIELD" Extended Liability</label>
+          <label>SHIELD value</label><input data-f="shieldValue" value="0.00">
+          <label>Collect Amt.</label>
+          <span class="row"><input data-f="collectAmt" value="0.00"><input value="EGP" class="w60" readonly></span>
+          <label>COD Amt.</label>
+          <span class="row"><input data-f="codAmt" value="0.00"><input value="EGP" class="w60" readonly></span>
+          <label>Cash/Add Amt.</label>
+          <span class="row"><input data-f="cashAddAmt" value="0.00"><input value="EGP" class="w60" readonly></span>
+        </div>
+        <div class="form-grid">
+          <label>Type</label>
+          <span class="row"><select data-f="type"><option>OND</option><option>EXP</option></select>
+            <label>Desc.</label><input data-f="desc" value="Documents"></span>
+          <label>Charg. Wt.</label>
+          <span class="row"><input data-f="chargWt" value="0.00">
+            <label>Calc.</label>
+            <select data-f="calc"><option>3000</option><option>4000</option><option>5000</option></select></span>
+          <label>Remarks</label><input data-f="remarks">
+          <label>Pickup Dt</label>
+          <span class="row"><input type="date" data-f="pickupDate" id="hPickupDate">
+            <input type="time" data-f="pickupTime" value="14:14"></span>
+          <label>Location</label>
+          <span class="row"><select data-f="location"><option>Shipper's Door</option><option>Branch</option></select>
+            <label>Pickup By</label><input data-f="pickupBy"></span>
+          <label>Alerted by</label>
+          <span class="row"><input data-f="alertedBy">
+            <select data-f="dom"><option>DOM</option><option>INT</option></select></span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ 5) PICKUP DISPATCH ============ -->
+  <section class="screen" id="screen-dispatch" hidden>
+    <div class="panel">
+      <div class="dispatch-grid">
+        <label>Pickup Date</label>
+        <span class="row"><input type="date" id="dDate"> 📅</span>
+        <label>Source</label>
+        <select><option>-ALL-</option><option>Phone</option><option>Web</option></select>
+        <label><input type="checkbox"> Reminders</label>
+
+        <label>Entity</label>
+        <select><option>CAI</option><option>ALX</option><option>GIZ</option></select>
+        <label>Branch</label>
+        <select><option>-ALL-</option><option>Main</option></select>
+        <span class="row"><label>Status</label><select id="dStatus"><option>-ALL-</option></select></span>
+
+        <label>Dispatcher</label>
+        <select><option>-ALL-</option></select>
+        <label>Route</label>
+        <select><option>-ALL-</option></select>
+        <span class="row"><label>Courier</label><input id="dCourier" placeholder="-ALL-"></span>
+
+        <label>Type</label>
+        <span class="row"><select><option>-ALL-</option></select>
+          <select><option>-ALL-</option></select></span>
+        <label>Product Group</label>
+        <select><option>EXPDOM</option><option>EXPINT</option></select>
+        <span class="row"><label>Vehicle</label><select><option>-ALL-</option></select></span>
+
+        <label>Customer Name</label>
+        <span class="row"><select><option>Customer Name</option></select>
+          <select><option>Begins with</option><option>Contains</option></select>
+          <input id="dName"></span>
+        <label>Order by</label>
+        <select><option>Customer Name</option><option>Pickup Date</option></select>
+        <span></span>
+      </div>
+      <div class="row">
+        <button class="btn" id="dSearch">Search</button>
+        <button class="btn" id="dReports">Reports</button>
+      </div>
+      <div class="counters" id="dCounters">
+        <span>🔄 Refresh in</span>
+        <select id="dRefresh"><option>-None-</option><option>30 sec</option><option>60 sec</option></select>
+        <span id="dCounterText"></span>
+      </div>
+      <div class="row wrap toolbar">
+        <button class="btn" data-status="Assigned">Assign/Re-Assign</button>
+        <button class="btn" data-status="Assigned">Advanced Assign</button>
+        <button class="btn" data-status="Relayed">L/F Assign</button>
+        <button class="btn" data-status="Relayed">Transfer</button>
+        <button class="btn" data-status="Relayed">Relay</button>
+        <button class="btn" data-status="Cancelled">Re-Schedule/Cancel</button>
+        <button class="btn" data-status="Completed">Complete</button>
+      </div>
+      <div class="table-wrap"><table class="results" id="dTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ USERS (admin) ============ -->
+  <section class="screen" id="screen-users" hidden>
+    <div class="panel narrow">
+      <h4 class="section">Users</h4>
+      <form id="userForm" class="row wrap">
+        <input id="uUsername" placeholder="Username" required>
+        <input id="uPassword" type="password" placeholder="Password (8+ chars)" required>
+        <select id="uRole"><option value="user">user</option><option value="admin">admin</option></select>
+        <button class="btn blue" type="submit">Create User</button>
+      </form>
+      <div id="uMessage" class="message"></div>
+      <div class="table-wrap"><table class="results" id="uTable"></table></div>
+    </div>
+  </section>
+</div>
+
+  <section class="screen go-screen" id="screen-go-home" hidden>
+    <div class="panel"><h4 class="go-h">لوحة الحالة</h4><div id="go-home-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-pickup-new" hidden>
+    <div class="panel"><h4 class="go-h">أوردر استلام جديد</h4><div id="go-pickup-new-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-pickups" hidden>
+    <div class="panel"><h4 class="go-h">الأوردرات والريفيرنس</h4><div id="go-pickups-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-courier" hidden>
+    <div class="panel"><h4 class="go-h">أبلكيشن المندوب</h4><div id="go-courier-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-dispatch" hidden>
+    <div class="panel"><h4 class="go-h">الديسباتشر</h4><div id="go-dispatch-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-sorting" hidden>
+    <div class="panel"><h4 class="go-h">السورتنج</h4><div id="go-sorting-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-consol" hidden>
+    <div class="panel"><h4 class="go-h">الكونسول واللودينج</h4><div id="go-consol-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-receive" hidden>
+    <div class="panel"><h4 class="go-h">الاستلام</h4><div id="go-receive-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-runsheet" hidden>
+    <div class="panel"><h4 class="go-h">الران شيت</h4><div id="go-runsheet-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-debrief" hidden>
+    <div class="panel"><h4 class="go-h">الدبريفينج</h4><div id="go-debrief-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-cashier" hidden>
+    <div class="panel"><h4 class="go-h">الكاشير</h4><div id="go-cashier-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-bank" hidden>
+    <div class="panel"><h4 class="go-h">الإيداع البنكي</h4><div id="go-bank-body"></div></div>
+  </section>
+  <section class="screen go-screen" id="screen-go-settle" hidden>
+    <div class="panel"><h4 class="go-h">تسوية COD</h4><div id="go-settle-body"></div></div>
+  </section>
+
+<div id="goModal" class="go-modal" hidden>
+  <div class="go-modal-box">
+    <div class="go-modal-head"><b id="goModalTitle"></b>
+      <button class="btn" id="goModalClose">إغلاق</button></div>
+    <div id="goModalBody"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+<script src="/static/go2u.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: go2u-demo
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: "python3 server.py"
+    envVars:
+      - key: DATABASE_PATH
+        value: /tmp/go2u.db
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: admin123456
