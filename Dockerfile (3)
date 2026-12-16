@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY . /app
+ENV STATIC_DIR=/app DATABASE_PATH=/app/go2u.db ADMIN_USERNAME=admin ADMIN_PASSWORD=admin123456
+RUN python3 seed.py
+EXPOSE 8000
+CMD ["sh", "-c", "PORT=${PORT:-8000} python3 server.py"]
