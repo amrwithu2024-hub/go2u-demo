@@ -337,11 +337,11 @@
           <label>السواق</label>
           <select id="drv-${c.id}">${(S.drivers || []).map((u) => `<option value="${u.id}">${esc(u.name_ar)}</option>`).join("")}</select>
           ${btn("قيام الرحلة (" + c.next_label + ")", `goConsol(${c.id})`, "green")}
-        </div>` : `<div class="go-note">الكونسول قام، مستني الاستلام في ${esc(c.to_name)} (${esc(c.next_label)}).</div>`}
+        </div>` : `<div class="go-note">Consol قام، مستني الاستلام في ${esc(c.to_name)} (${esc(c.next_label)}).</div>`}
     </div>`).join("");
     $("go-consol-body").innerHTML =
-      `<div class="go-note">الشحنات المفروزة بتتلم في كونسول، والكونسول بيسافر بسيارة من فرع لفرع.</div>` +
-      (cards || `<div class="go-note">مفيش كونسولات مفتوحة. اعمل فرز الأول.</div>`);
+      `<div class="go-note">الشحنات المفروزة بتتلم في Consol، وConsol بيسافر بسيارة من فرع لفرع.</div>` +
+      (cards || `<div class="go-note">مفيش Consol مفتوح. اعمل فرز الأول.</div>`);
   }
   window.goConsol = function (id) {
     act("consol_depart", {
@@ -362,9 +362,9 @@
       <div class="go-actions">${btn("استلام في " + (kind === "hub" ? "المركز الرئيسي" : "مكتب الفرع") + " (خطوة " + step + ")",
         `goAct('consol_arrive',{consol_id:${c.id}})`, "green")}</div></div>`).join("");
     $("go-receive-body").innerHTML =
-      `<div class="go-note">استلام الكونسولات الواصلة لفرعك${S.user.branch ? " · " + esc(S.user.branch.name_ar) : ""}
+      `<div class="go-note">استلام Consol الواصل لفرعك${S.user.branch ? " · " + esc(S.user.branch.name_ar) : ""}
         ${kind === "hub" ? " · خطوة 9" : " · خطوة 12"}.</div>` +
-      (cards || `<div class="go-note">مفيش كونسولات واصلة لفرعك.</div>`);
+      (cards || `<div class="go-note">مفيش Consol واصل لفرعك.</div>`);
   }
 
   /* 9) runsheet */

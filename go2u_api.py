@@ -169,7 +169,7 @@ def consol_depart(conn, user, ent, data):
     cid = _int(data, "consol_id")
     c = one(conn, "SELECT * FROM consol WHERE id=? AND entity_id=?", (cid, ent["id"]))
     if not c or c["status"] != "open":
-        raise Fail("الكونسول مش جاهز للقيام")
+        raise Fail("Consol مش جاهز للقيام")
     driver = _int(data, "driver_id", False)
     no = next_no(conn, ent, "trip", "trip_no", "TRP")
     trip = conn.execute(
@@ -183,7 +183,7 @@ def consol_depart(conn, user, ent, data):
     to = "loaded" if step == 11 else "to_hub"
     move(conn, ship_ids(conn, "consol_id=?", (cid,)), step, to, user, c["from_branch_id"],
          "رحلة %s" % no)
-    return {"message": "الكونسول %s قام في رحلة %s" % (c["consol_no"], no)}
+    return {"message": "Consol %s قام في رحلة %s" % (c["consol_no"], no)}
 
 
 def consol_arrive(conn, user, ent, data):
@@ -192,14 +192,14 @@ def consol_arrive(conn, user, ent, data):
     cid = _int(data, "consol_id")
     c = one(conn, "SELECT * FROM consol WHERE id=? AND entity_id=?", (cid, ent["id"]))
     if not c or c["status"] != "departed":
-        raise Fail("الكونسول مش في الطريق")
+        raise Fail("Consol مش في الطريق")
     if c["to_branch_id"] != me["branch"]["id"]:
-        raise Fail("الكونسول ده مش جاي لفرعك")
+        raise Fail("Consol ده مش جاي لفرعك")
     conn.execute("UPDATE consol SET status='arrived' WHERE id=?", (cid,))
     step = 9 if me["branch"]["kind"] == "hub" else 12
     to = "at_hub" if step == 9 else "at_dest"
     move(conn, ship_ids(conn, "consol_id=?", (cid,)), step, to, user, me["branch"]["id"])
-    return {"message": "تم استلام الكونسول %s (خطوة %d)" % (c["consol_no"], step)}
+    return {"message": "تم استلام Consol %s (خطوة %d)" % (c["consol_no"], step)}
 
 
 def runsheet(conn, user, ent, data):
