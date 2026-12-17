@@ -423,6 +423,53 @@ def switch_entity(conn, user, ent, data):
     return {"message": "الكيان بقى %s" % code}
 
 
+
+# ---------------------------------------------------------------- roles
+# Server-side role gate: the UI only *shows* a role its own screens, but the
+# API must refuse anything outside that role too. "owner"/"admin" may do all.
+ACTION_ROLES = {
+    "create_pickup": {"shipper"},
+    "take_ref": {"courier"},
+    "to_dispatch": {"courier"},
+    "assign": {"dispatcher"},
+    "pickup_done": {"courier"},
+    "receive_pickup": {"receiver"},
+    "sort": {"sorter"},
+    "consol_depart": {"driver", "loader"},
+    "consol_arrive": {"receiver"},
+    "runsheet": {"dispatcher"},
+    "deliver": {"courier"},
+    "not_delivered": {"courier"},
+    "return_batch": {"courier"},
+    "debrief": {"debrief"},
+    "hand_cash": {"courier"},
+    "close_cash": {"cashier"},
+    "deposit": {"treasury", "accountant"},
+    "settle": {"accountant"},
+}
+FREE_ACTIONS = {"switch_entity"}
+
+
+def _go_role(user):
+    try:
+        return (user["go_role"] or user["role"] or "").strip()
+    except Exception:
+        return ""
+
+
+def check_role(user, action):
+    role = _go_role(user)
+    if role in ("owner", "admin"):
+        return
+    if action in FREE_ACTIONS:
+        return
+    allowed = ACTION_ROLES.get(action)
+    if allowed is None:
+        raise PermissionError("الإجراء ده مش متاح للحساب")
+    if role not in allowed:
+        raise PermissionError("الإجراء ده مش من صلاحيات دورك")
+
+
 ACTIONS = {
     "create_pickup": create_pickup,
     "take_ref": take_ref,
@@ -477,6 +524,11 @@ def handle_post(handler, conn, path, data):
     fn = ACTIONS.get(action)
     if not fn:
         handler.send_json({"error": "action غير معروف"}, 400)
+        return
+    try:
+        check_role(user, action)
+    except PermissionError as exc:
+        handler.send_json({"error": str(exc)}, 403)
         return
     ent, _ = active_entity(conn, user)
     try:
